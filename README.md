@@ -2,6 +2,6 @@
 
 Source code for my personal portfolio website.
 
-🔗 Live site: [https://abhinav-portfolio-zeta.vercel.app/](https://abhinav-portfolio-nine-gules.vercel.app/)
+🔗 Live site: [https://abhinav-portfolio-nine-gules.vercel.app/](https://abhinav-portfolio-nine-gules.vercel.app/)
 
 © Abhinav Marlingaplar
