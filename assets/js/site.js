@@ -301,10 +301,14 @@
       gsap.from(card, { y: 80, autoAlpha: 0, duration: 1.2, ease, scrollTrigger: { trigger: card, start: 'top 92%', once: true } });
       const next = stackCards[i + 1];
       if (!next) return;
-      gsap.to(card, {
-        scale: 0.93, filter: 'brightness(0.5)', ease: 'none',
-        scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 20%', scrub: true },
-      });
+      // Dim with an overlay's opacity instead of filter: brightness(), which forces a full repaint every frame
+      const dim = document.createElement('div');
+      dim.className = 'sc-dim';
+      dim.setAttribute('aria-hidden', 'true');
+      card.appendChild(dim);
+      const st = { trigger: next, start: 'top bottom', end: 'top 20%', scrub: true };
+      gsap.to(card, { scale: 0.93, ease: 'none', force3D: true, scrollTrigger: st });
+      gsap.to(dim, { opacity: 0.5, ease: 'none', scrollTrigger: st });
     });
   });
   mm.add('(max-width: 1040px)', () => {
