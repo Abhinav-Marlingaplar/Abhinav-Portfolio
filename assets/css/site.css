@@ -137,7 +137,7 @@ button { font: inherit; color: inherit; }
   transition: background-color .45s var(--ease), border-color .45s var(--ease), box-shadow .45s var(--ease);
 }
 .is-scrolled .header-shell, .nav-open .header-shell {
-  background: rgba(12, 12, 19, 0.7);
+  background: rgba(12, 12, 19, 0.94);
   -webkit-backdrop-filter: saturate(160%) blur(18px);
           backdrop-filter: saturate(160%) blur(18px);
   border-color: var(--line-2);
@@ -333,7 +333,8 @@ button { font: inherit; color: inherit; }
 @keyframes ping { 0% { transform: scale(.5); opacity: .8; } 80%, 100% { transform: scale(1.8); opacity: 0; } }
 
 .hero-title {
-  font-size: clamp(32px, 4.2vw, 58px);
+  font-size: clamp(28px, 3.3vw, 44px);
+  text-wrap: balance;
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.035em;
@@ -341,6 +342,7 @@ button { font: inherit; color: inherit; }
   max-width: 1200px;
 }
 .ht-line { display: block; }
+@media (min-width: 1000px) { .ht-line { white-space: nowrap; } }
 .ht-word { display: inline-block; }
 .hero-title em {
   font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em;
@@ -754,7 +756,7 @@ em .w { padding-right: 0.08em; margin-right: -0.08em; }
 
 @media (max-width: 860px) {
   .nav-toggle { display: grid; }
-  .header-shell { background: rgba(12,12,19,0.7); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-color: var(--line-2); }
+  .header-shell { background: rgba(12,12,19,0.94); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-color: var(--line-2); }
   .nav {
     position: fixed; top: 84px; left: var(--gutter); right: var(--gutter);
     flex-direction: column; align-items: stretch; gap: 0;
